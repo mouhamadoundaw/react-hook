@@ -1,20 +1,17 @@
 import { useState } from 'react';
 import React from 'react';
-import MovieCard from './MovieCard';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '../App.css';
-import movies from '../Data';
 import { films } from '../Data';
-
-
+import { useNavigate } from 'react-router-dom';
 
 const MovieList = () => {
-const [movies, setMovies] = useState(films);
-const [ratingFilter, setRatingFilter] = useState(null);
-const [searchQuery, setSearchQuery] = useState('');
-const [showForm, setShowForm] = useState(false);
-const [newMovie, setNewMovie] = useState({title: "", description: "", rating: 0});
-
+  const [movies, setMovies] = useState(films);
+  const [ratingFilter, setRatingFilter] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showForm, setShowForm] = useState(false);
+  const [newMovie, setNewMovie] = useState({title: "", description: "", rating: 0});
+  const navigate = useNavigate();
 
 const handleRatingFilter = (event) => {
     const rating = Number(event.target.value);
@@ -52,7 +49,7 @@ const filteredMovies = movies.filter((movie) => {
     return true;
 });
 
-return (
+  return (
     <div>
     <div className="row">
         <div className="col-md-3">
@@ -132,13 +129,24 @@ return (
     )}
 <div className="row">
     {filteredMovies.map((movie) => (
-        <div className="col-md-4" key={movie.title}>
-        <MovieCard movie={movie} />
+        <div
+          className="col-md-4"
+          key={movie.title}
+          onClick={() => navigate(`/movie/${movie.id}`)}
+          style={{ cursor: 'pointer' }}
+        >
+          <div className="card">
+              <img src={movie.posterURL} className="card-img-top" alt={movie.title} />
+              <div className="card-body">
+                <h5 className="card-title">{movie.title}</h5>
+              </div>
+            </div>
         </div>
     ))}
     </div>
 </div>
 );
-}
+};
 
-    export default MovieList
+
+export default MovieList;
